@@ -1,0 +1,15 @@
+---
+- name: Automate Kids Beds E-Commerce Deployment
+  hosts: localhost
+  tasks:
+    - name: Build Docker Image v2
+      command: docker build -t my-web-app:v2 ../
+
+    - name: Import Image to k3d Cluster
+      command: k3d image import my-web-app:v2 -c maryam-cluster
+
+    - name: Apply Kubernetes Deployment
+      command: kubectl apply -f ../k8s/deployment.yaml
+
+    - name: Apply Kubernetes Service
+      command: kubectl apply -f ../k8s/service.yaml

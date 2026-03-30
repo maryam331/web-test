@@ -1,6 +1,6 @@
 ---
 - name: Verify Git and Docker Installation
-  hosts: local
+  hosts: localhost
   tasks:
     - name: Check Git Version
       command: git --version

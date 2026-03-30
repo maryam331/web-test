@@ -1,0 +1,19 @@
+---
+- name: Verify Git and Docker Installation
+  hosts: local
+  tasks:
+    - name: Check Git Version
+      command: git --version
+      register: git_out
+
+    - name: Show Git Version
+      debug:
+        msg: "Git is installed: {{ git_out.stdout }}"
+
+    - name: Check Docker Version
+      command: docker --version
+      register: docker_out
+
+    - name: Show Docker Version
+      debug:
+        msg: "Docker is installed: {{ docker_out.stdout }}"
